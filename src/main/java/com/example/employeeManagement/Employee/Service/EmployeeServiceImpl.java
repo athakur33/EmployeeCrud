@@ -36,7 +36,7 @@ public class EmployeeServiceImpl implements EmployeeService{
     public List<EmployeeDTO> getAllEmployees(Pageable pageable) {
         log.info("We are gettoing the pageable instance from the controller");
         List<Employee> allEmplyee = repo.findAll(pageable).getContent();
-        log.info("we need to add getContent because pageable retruns list of parges that we need to store");
+        log.info("we need to add getContent because pageable retruns list of pages that we need to store");
         log.info("Convert the entity oject to DTO");
         List<EmployeeDTO> collect = allEmplyee.stream()
                 .map(e -> mapper.map(e, EmployeeDTO.class))
